@@ -19,7 +19,30 @@ links the Lua files from `configs/neovim/` into `~/.config/nvim/lua/`.
 - `file-tree.lua`: file explorer
 - `completion.lua`: completion and snippets; supplies the LSP capabilities
 - `language-servers.lua`: Python, Nix, PHP, LaTeX and Rust servers, shared LSP
-  shortcuts, and loading `go-development.lua` with the completion capabilities
+  shortcuts, and loading `go-development.lua` and `typst-development.lua` with
+  the completion capabilities
+
+## Typst in Neovim
+
+The module installs the Typst compiler, Tinymist language server, Tree-sitter
+parser and queries, and a live browser preview. Open a `.typ` file to start
+Tinymist automatically. Completion, navigation, hover documentation, rename,
+code actions and diagnostics use the existing LSP shortcuts. `Space f` formats
+through Tinymist's built-in Typstyle formatter. Saving exports a PDF beside the
+document; for a multi-file document, use `:LspTinymistPinMain` from its main file
+to select the entry point.
+
+Use `:TypstPreview` to start the browser preview, `:TypstPreviewToggle` (`,tp`)
+to toggle it, and `:TypstPreviewStop` (`,ts`) to stop it. The preview uses the
+Nix-installed Tinymist and websocat binaries, without downloading its own tools.
+Start the preview from the document's main file. The terminal (`Alt-Space`)
+also supports `typst compile main.typ` and `typst watch main.typ`.
+
+No spellchecking tools or dictionaries are added. Neovim's `spell` option is
+disabled when opening Typst buffers.
+
+See [Tinymist settings](https://myriad-dreamin.github.io/tinymist/config/neovim.html)
+and [Typst Preview](https://github.com/chomosuke/typst-preview.nvim) for details.
 
 ## Go development in Neovim
 

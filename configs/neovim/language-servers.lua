@@ -20,8 +20,9 @@ function M.setup(capabilities)
   vim.lsp.enable("texlab")
   vim.lsp.enable("rust_analyzer")
 
-  -- Go tooling shares completion and navigation with the other language servers.
+  -- Language-specific tooling shares completion and navigation with the other servers.
   require('go-development').setup(capabilities)
+  require('typst-development').setup(capabilities)
 
   -- Global mappings.
   -- See `:help vim.diagnostic.*` for documentation on any of the below functions

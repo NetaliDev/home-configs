@@ -27,6 +27,7 @@
       nvim-web-devicons
       plenary-nvim
       toggleterm-nvim
+      typst-preview-nvim
       ultisnips
       vim-lsp-snippets
       vim-lsp-ultisnips
@@ -38,7 +39,7 @@
       # Neovim handles highlighting; install parsers and queries without a runtime installer.
       grammarPlugins.${language}
       queries.${language}
-    ]) [ "go" "gomod" "gosum" "gowork" ]);
+    ]) [ "go" "gomod" "gosum" "gowork" "typst" ]);
     extraPackages = with pkgs; [
       go
       gopls
@@ -48,6 +49,9 @@
       rust-analyzer
       texlab
       pyright
+      typst
+      tinymist
+      websocat
     ];
     extraConfig = ''
       let g:vimtex_view_general_viewer = 'okular'
