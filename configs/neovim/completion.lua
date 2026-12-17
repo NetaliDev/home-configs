@@ -1,6 +1,19 @@
 local M = {}
 
 function M.setup()
+  -- LuaSnip handles completion snippets. Keep UltiSnips' default keys from
+  -- taking over Tab or the explicit LuaSnip navigation keys at plugin startup.
+  vim.g.UltiSnipsExpandTrigger = '<Plug>(ultisnips-expand)'
+  vim.g.UltiSnipsJumpForwardTrigger = '<Plug>(ultisnips-jump-forward)'
+  vim.g.UltiSnipsJumpBackwardTrigger = '<Plug>(ultisnips-jump-backward)'
+
+  -- Also override Neovim versions that bind Tab to vim.snippet.jump by default.
+  vim.keymap.set({ 'i', 's' }, '<Tab>', '<Tab>', {
+    noremap = true,
+    silent = true,
+    desc = 'Insert tab without snippet navigation',
+  })
+
   local capabilities = require("cmp_nvim_lsp").default_capabilities()
   local luasnip = require 'luasnip'
   require('luasnip.loaders.from_vscode').lazy_load()
@@ -19,19 +32,18 @@ function M.setup()
         behavior = cmp.ConfirmBehavior.Replace,
         select = true,
       },
-      ['<Tab>'] = cmp.mapping(function(fallback)
-        if cmp.visible() then
-          cmp.select_next_item()
-        elseif luasnip.expand_or_jumpable() then
+      -- Tab retains its native indentation behavior, even after leaving a snippet.
+      ['<C-n>'] = cmp.mapping.select_next_item(),
+      ['<C-p>'] = cmp.mapping.select_prev_item(),
+      ['<C-j>'] = cmp.mapping(function(fallback)
+        if luasnip.expand_or_locally_jumpable() then
           luasnip.expand_or_jump()
         else
           fallback()
         end
       end, { 'i', 's' }),
-      ['<S-Tab>'] = cmp.mapping(function(fallback)
-        if cmp.visible() then
-          cmp.select_prev_item()
-        elseif luasnip.jumpable(-1) then
+      ['<C-k>'] = cmp.mapping(function(fallback)
+        if luasnip.locally_jumpable(-1) then
           luasnip.jump(-1)
         else
           fallback()

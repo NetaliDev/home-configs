@@ -53,8 +53,12 @@ Apply your Home Manager configuration as usual (`home-manager switch`, or
 Open a `.go` file in a project with a `go.mod` or `go.work`; gopls starts
 automatically. Neovim 0.11 or newer is required by the existing LSP setup.
 
-Completion includes unimported packages and snippets (`Ctrl-Space`, `Tab`,
-`Shift-Tab`, `Enter`). Saving a Go file organizes imports and formats it
+Completion includes unimported packages and snippets (`Ctrl-Space` to open,
+`Ctrl-n` / `Ctrl-p` to select, `Enter` to confirm). `Tab` keeps its normal
+indentation behavior and does not expand snippets or jump between placeholders.
+Use `Ctrl-j` to expand a snippet or jump forward within the snippet at the
+cursor, and `Ctrl-k` to jump backward. These completion bindings apply to all
+languages. Saving a Go file organizes imports and formats it
 synchronously through gopls. Diagnostics include Staticcheck analyses.
 Go buffers use tabs with a display width of four.
 
